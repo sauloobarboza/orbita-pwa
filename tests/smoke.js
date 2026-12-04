@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
  const errors=[];page.on('pageerror',e=>errors.push('PAGE '+e.message));page.on('console',m=>{if(m.type()==='error')errors.push('CONSOLE '+m.text())});
  page.setDefaultTimeout(15000);await page.route('https://fonts.googleapis.com/**',r=>r.abort());
  await page.goto('http://127.0.0.1:4173/',{waitUntil:'load'});
- await page.waitForFunction(()=>document.querySelector('#view .monthnav'),null,{timeout:15000}).catch(async()=>{throw Error('Tela não renderizou. body='+await page.locator('body').innerText()+'; errors='+errors.join('|')});
+ try{await page.waitForFunction(()=>document.querySelector('#view .monthnav'),null,{timeout:15000})}catch(e){throw Error('Tela não renderizou. body='+await page.locator('body').innerText()+'; errors='+errors.join('|'))}
  async function launch(type,amount,desc,category){
    await page.locator('#fab').click();await page.locator('#f-val').fill(String(amount));await page.locator('#f-desc').fill(desc);await page.locator('#f-date').fill(new Date().toISOString().slice(0,10));
    if(type==='in')await page.getByRole('button',{name:'Entrada',exact:true}).click();

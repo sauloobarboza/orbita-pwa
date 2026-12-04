@@ -17,7 +17,7 @@ function isExpense(t){return t.type==="expense"}
 function isIncome(t){return t.type==="income"}
 function isTransfer(t){return t.type==="transfer"}
 function dueDebt(d){return Number(d.remaining||0)>0}
-function balance(){return Number(state.accounts.reduce((s,a)=>s+Number(a.opening||0),0))+state.transactions.reduce((s,t)=>s+(isIncome(t)?txAmount(t):isExpense(t)?-txAmount(t):0),0)}
+function balance(){return Number(state.accounts.reduce((s,a)=>s+Number(a.opening||0),0))+state.transactions.reduce((s,t)=>s+(t.status==="paid"?(isIncome(t)?txAmount(t):isExpense(t)?-txAmount(t):0):0),0)}
 function commitments(){return state.transactions.filter(t=>t.type==="expense"&&t.status!=="paid"&&t.date>=today()).reduce((s,t)=>s+txAmount(t),0)+state.debts.filter(d=>d.nextDue&&d.nextDue>=today()&&dueDebt(d)).reduce((s,d)=>s+Number(d.installment||0),0)}
 function available(){return balance()-commitments()}
 function monthTx(){return state.transactions.filter(t=>t.date?.startsWith(monthKey()))}

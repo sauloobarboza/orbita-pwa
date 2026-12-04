@@ -280,7 +280,7 @@ var NUM2={
 };
 function defaultMacro(){var m0=thisMonth(),rows=[];for(var i=0;i<12;i++)rows.push({id:uid(),l:monthShort(shiftMonth(m0,i)),e:0,s:0,c1:0,c2:0,ov:null});return {start:0,rows:rows}}
 function okMacro(m){return m&&Array.isArray(m.rows)?{start:Number(m.start)||0,rows:m.rows.map(function(r){return {id:r.id||uid(),l:String(r.l||''),e:Number(r.e)||0,s:Number(r.s)||0,c1:Number(r.c1)||0,c2:Number(r.c2)||0,ov:(r.ov===null||r.ov===undefined||!isFinite(r.ov))?null:Number(r.ov)}})}:defaultMacro()}
-function normalize(d){return {opening:Number(d.opening)||0,txs:Array.isArray(d.txs)?d.txs:[],macro:okMacro(d.macro),demo:false}}
+function normalize(d){return {opening:Number(d.opening)||0,txs:Array.isArray(d.txs)?d.txs:[],macro:okMacro(d.macro),catsOut:Array.isArray(d.catsOut)?d.catsOut:CATS_OUT.slice(),catsIn:Array.isArray(d.catsIn)?d.catsIn:CATS_IN.slice(),demo:false}}
 function demoState(){
   var m0=thisMonth(),txs=[];
   function add(o){o.id=uid();o.g=o.g||null;o.k=o.k||null;txs.push(o)}
@@ -313,7 +313,7 @@ function flush(){
   (async function(){
     while(dirty){
       dirty=false;
-      var p={v:1,rev:uid(),opening:S.opening,txs:S.txs,macro:S.macro,updated:Date.now()};
+      var p={v:2,rev:uid(),opening:S.opening,txs:S.txs,macro:S.macro,catsOut:CATS_OUT,catsIn:CATS_IN,updated:Date.now()};
       try{
         if(mode==='db'){myRev=p.rev;await ref.set(p)}
         else localStorage.setItem(LS,JSON.stringify(p));
@@ -342,9 +342,9 @@ async function boot(){
   mode='local';
   try{
     var raw=localStorage.getItem(LS);
-    if(raw){S=normalize(JSON.parse(raw))}
+    if(raw){S=normalize(JSON.parse(raw));CATS_OUT=S.catsOut;CATS_IN=S.catsIn}
     else {
-      S={opening:0,txs:[],macro:defaultMacro(),demo:false};
+      S={opening:0,txs:[],macro:defaultMacro(),catsOut:CATS_OUT.slice(),catsIn:CATS_IN.slice(),demo:false};
       // Migra os dados do Nexo anterior sem apagar a origem.
       try{
         var legacy=await new Promise(function(resolve){
@@ -843,10 +843,10 @@ function openCfg(){
     h('p',{class:'note'},'Use negativo se começou no vermelho. O acumulado de todos os meses parte deste valor.'),
     h('div',{class:'btns'},
       h('button',{class:'btn primary',type:'button',onclick:function(){if(S.demo){toast('Comece do zero antes de ajustar.');return}if(!canWrite())return;S.opening=parseMoney(op.value);persist();closeSheet();render();toast('Saldo inicial salvo')}},'Salvar saldo inicial'),
-      h('button',{class:'btn',type:'button',onclick:function(){var c=prompt('Nome da nova categoria:');if(!c)return;c=c.trim();if(!c)return;if(CATS_OUT.indexOf(c)<0)CATS_OUT.push(c);if(CATS_IN.indexOf(c)<0)CATS_IN.push(c);closeSheet();openCfg();toast('Categoria adicionada') }},'Adicionar categoria'),
+      h('button',{class:'btn',type:'button',onclick:function(){var c=prompt('Nome da nova categoria:');if(!c)return;c=c.trim();if(!c)return;if(CATS_OUT.indexOf(c)<0)CATS_OUT.push(c);if(CATS_IN.indexOf(c)<0)CATS_IN.push(c);S.catsOut=CATS_OUT.slice();S.catsIn=CATS_IN.slice();persist();closeSheet();openCfg();toast('Categoria adicionada') }},'Adicionar categoria'),
       h('button',{class:'btn',type:'button',onclick:openGuide},'Ver playbook de uso'),
-      h('button',{class:'btn',type:'button',onclick:function(){download('folego-extrato.csv',csvText())}},'Exportar extrato (CSV para Excel)'),
-      h('button',{class:'btn',type:'button',onclick:function(){download('folego-backup.json',JSON.stringify({v:1,opening:S.opening,txs:S.txs,macro:S.macro}))}},'Fazer backup (JSON)'),
+      h('button',{class:'btn',type:'button',onclick:function(){download('nexo-extrato.csv',csvText())}},'Exportar extrato (CSV para Excel)'),
+      h('button',{class:'btn',type:'button',onclick:function(){download('nexo-backup.json',JSON.stringify({v:1,opening:S.opening,txs:S.txs,macro:S.macro}))}},'Fazer backup (JSON)'),
       h('button',{class:'btn',type:'button',onclick:function(){file.click()}},'Restaurar backup'),file,restoreMsg,
       armBtn('Apagar tudo','danger',function(){if(!canWrite())return;S={opening:0,txs:[],macro:defaultMacro(),demo:false};persist();closeSheet();render();toast('Tudo apagado')},'Toque de novo: apaga tudo'),
       h('button',{class:'btn',type:'button',onclick:closeSheet},'Fechar')),

@@ -27,7 +27,7 @@ jobs:
           print('CSS and HTML parsed successfully')
           PY
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: |
           python -m http.server 4173 > /tmp/nexo-server.log 2>&1 &
           SERVER_PID=$!

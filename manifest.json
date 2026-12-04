@@ -1,13 +1,20 @@
 {
   "id": "./",
-  "name": "FLOW Elite — Organize. Priorize. Conclua.",
-  "short_name": "FLOW Elite",
-  "description": "Organize sua vida pessoal e profissional em um só lugar.",
+  "name": "Nexo — Finanças com clareza",
+  "short_name": "Nexo",
+  "description": "Controle, recuperação e planejamento financeiro pessoal.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#f5f7fb",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#f6f8fc",
+  "theme_color": "#f6f8fc",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -873,6 +873,7 @@ $('#fab').append(icon('plus'));$('#fab').addEventListener('click',function(){ope
 window.addEventListener('hashchange',route);
 route();
 boot();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(e){console.warn('PWA offline registration failed',e)})})}
 })();
 </script>
 

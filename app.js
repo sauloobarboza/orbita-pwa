@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString("pt-BR",
 const DB="nexo-finance-db",STORE="data",KEY="main";let db,state,year=Number(dateNow().slice(0,4)),editing=null;
 const defaults=["Moradia","Alimentação","Transporte","Saúde","Educação","Lazer","Assinaturas","Dívidas","Salário","Freelance","Outros"];
 const fresh=()=>({version:2,transactions:[],accounts:[{id:"cash",name:"Conta principal",opening:0}],categories:defaults,debts:[],budgets:[],goals:[],settings:{theme:"light"}});
-const openDB=()=>new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const openDB=()=>new Promise((ok,no)=>{let q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE)};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const read=()=>new Promise((ok,no)=>{let q=db.transaction(STORE).objectStore(STORE).get(KEY);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const monthOf=d=>String(d||"").slice(0,7),paid=t=>t.status==="paid",inc=t=>t.type==="income",out=t=>t.type==="expense",amt=t=>Number(t.amount)||0,openBal=()=>Number(state.accounts?.reduce((a,c)=>a+Number(c.opening||0),0)||0);

@@ -28,5 +28,9 @@ jobs:
           PY
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - run: python -m http.server 4173 > /tmp/nexo-server.log 2>&1 &
-      - run: node tests/smoke.js
+      - run: |
+          python -m http.server 4173 > /tmp/nexo-server.log 2>&1 &
+          SERVER_PID=$!
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node tests/smoke.js
+          kill $SERVER_PID || true

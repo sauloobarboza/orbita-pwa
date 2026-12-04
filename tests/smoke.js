@@ -30,6 +30,7 @@ const { chromium } = require('playwright');
  await page.locator('[name=name]').fill('Conta corrente');
  await page.locator('[name=opening]').fill('100');
  await page.getByRole('button',{name:'Salvar'}).click();
+ await page.locator('#modal').waitFor({state:'hidden'});
  await page.setViewportSize({width:390,height:844});
  await page.locator('.mobile-nav a[href="#/today"]').click();
  await page.getByRole('heading',{name:'Seu dinheiro, sem mistério'}).waitFor();

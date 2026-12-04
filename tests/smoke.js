@@ -33,6 +33,8 @@ const { chromium } = require('playwright');
  await page.locator('#modal').waitFor({state:'hidden'});
  await page.setViewportSize({width:390,height:844});
  await page.locator('.mobile-nav a[href="#/today"]').click();
+ await page.waitForFunction(()=>location.hash==='#/today');
+ await page.locator('.mobile-brand').click();
  await page.getByRole('heading',{name:'Seu dinheiro, sem mistério'}).waitFor();
  if(await page.locator('.mobile-nav').isVisible()===false) throw new Error('Navegação mobile não visível');
  if(await page.locator('.sidebar').isVisible()) throw new Error('Sidebar desktop visível em viewport mobile');

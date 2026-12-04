@@ -1,7 +1,7 @@
 name: Nexo validation
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 jobs:
   validate:
@@ -16,15 +16,16 @@ jobs:
           python-version: '3.12'
       - run: node --check app.js
       - run: python -m pip install tinycss2 html5lib
-      - run: python - <<'PY'
-        import tinycss2, html5lib
-        css = tinycss2.parse_stylesheet(open('styles.css').read(), skip_comments=True, skip_whitespace=True)
-        errors = [x for x in css if x.type == 'error']
-        assert not errors, errors
-        parser = html5lib.HTMLParser(strict=True)
-        parser.parse(open('index.html', encoding='utf-8').read())
-        print('CSS and HTML parsed successfully')
-        PY
+      - run: |
+          python - <<'PY'
+          import tinycss2, html5lib
+          css = tinycss2.parse_stylesheet(open('styles.css').read(), skip_comments=True, skip_whitespace=True)
+          errors = [x for x in css if x.type == 'error']
+          assert not errors, errors
+          parser = html5lib.HTMLParser(strict=True)
+          parser.parse(open('index.html', encoding='utf-8').read())
+          print('CSS and HTML parsed successfully')
+          PY
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: python -m http.server 4173 > /tmp/nexo-server.log 2>&1 &

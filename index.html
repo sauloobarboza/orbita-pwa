@@ -843,6 +843,7 @@ function openCfg(){
     h('p',{class:'note'},'Use negativo se começou no vermelho. O acumulado de todos os meses parte deste valor.'),
     h('div',{class:'btns'},
       h('button',{class:'btn primary',type:'button',onclick:function(){if(S.demo){toast('Comece do zero antes de ajustar.');return}if(!canWrite())return;S.opening=parseMoney(op.value);persist();closeSheet();render();toast('Saldo inicial salvo')}},'Salvar saldo inicial'),
+      h('button',{class:'btn',type:'button',onclick:function(){var c=prompt('Nome da nova categoria:');if(!c)return;c=c.trim();if(!c)return;if(CATS_OUT.indexOf(c)<0)CATS_OUT.push(c);if(CATS_IN.indexOf(c)<0)CATS_IN.push(c);closeSheet();openCfg();toast('Categoria adicionada') }},'Adicionar categoria'),
       h('button',{class:'btn',type:'button',onclick:openGuide},'Ver playbook de uso'),
       h('button',{class:'btn',type:'button',onclick:function(){download('folego-extrato.csv',csvText())}},'Exportar extrato (CSV para Excel)'),
       h('button',{class:'btn',type:'button',onclick:function(){download('folego-backup.json',JSON.stringify({v:1,opening:S.opening,txs:S.txs,macro:S.macro}))}},'Fazer backup (JSON)'),

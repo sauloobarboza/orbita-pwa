@@ -1,19 +1,19 @@
-# FLOW Elite
-**Organize. Priorize. Conclua.**
+# Nexo
+**Finanças com clareza. Controle · Recuperação · Prosperidade**
 
-PWA pessoal para organizar vida pessoal e profissional. Aplicação local-first, sem Supabase e sem backend.
+PWA de controle financeiro pessoal, local-first, sem backend, sem Supabase e sem integração bancária.
 
 ## Módulos
-- Visão geral, Meu dia, tarefas com lista/Kanban, projetos e agenda.
-- Minha vida: casa, família, finanças pessoais, estudos, bem-estar e objetivos.
-- Workspace: Scrum, sprints, histórias, reuniões, impedimentos.
-- BPC: processos, requisitos, critérios de aceite e rastreabilidade.
-- Indicadores, notas, busca global, backup e restauração JSON.
+- Hoje: saldo registrado, margem após compromissos, entradas/saídas do mês e próximos compromissos.
+- Movimentações: livro de receitas, despesas e transferências, com status previsto/pago.
+- Dívidas: saldos, parcelas, vencimentos e campos para taxas/CET informados pelo usuário.
+- Futuro: fluxo mensal derivado de registros (explicitamente parcial; não inventa recorrências).
+- Evolução: indicadores simples e rastreáveis.
+- Playbook: onboarding e guia de operação incorporado.
+- Configurações: tema, backup JSON e exportação CSV.
 
-## Privacidade e limites
-Os registros ficam no IndexedDB do navegador neste dispositivo. Não há sincronização automática entre dispositivos. Exporte backups regularmente. Não armazene senhas, dados pessoais de clientes ou informações corporativas confidenciais.
-
-A migração do Órbita, quando possível, importa alguns registros locais legados sem apagar a chave antiga. Dados de outros navegadores/dispositivos não são acessíveis automaticamente.
+## Dados e limites
+Persistência em IndexedDB local deste navegador/dispositivo. Sem sincronização entre aparelhos e sem conexão a bancos. Exporte backups regularmente; limpar dados do navegador pode apagar registros. Os indicadores são informativos e não constituem aconselhamento financeiro.
 
 ## Publicação
-O repositório usa GitHub Pages. Após o primeiro carregamento online, o shell do app pode funcionar offline. Recursos externos de fontes podem não carregar sem conexão.
+GitHub Pages (branch default). O service worker cacheia o shell e recursos locais para uso offline após primeira visita online.

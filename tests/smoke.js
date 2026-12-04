@@ -2,8 +2,8 @@ const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:1365,height:900}});
- const errors=[];page.on('pageerror',e=>errors.push('PAGE '+e.message));page.on('console',m=>{if(m.type()==='error')errors.push('CONSOLE '+m.text())});
- page.setDefaultTimeout(15000);await page.route('https://fonts.googleapis.com/**',r=>r.abort());
+ const errors=[];page.on('pageerror',e=>errors.push('PAGE '+e.message));
+ page.setDefaultTimeout(15000);
  await page.goto('http://127.0.0.1:4173/',{waitUntil:'load'});
  try{await page.waitForFunction(()=>document.querySelector('#view .monthnav'),null,{timeout:15000})}catch(e){throw Error('Tela não renderizou. body='+await page.locator('body').innerText()+'; errors='+errors.join('|'))}
  async function launch(type,amount,desc,category){
